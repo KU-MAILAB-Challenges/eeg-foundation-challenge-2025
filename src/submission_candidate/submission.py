@@ -600,7 +600,13 @@ def resolve_path(name="python_packages"):
             f"Could not find {name} folder in /app/input/res/ or /app/input/ or current directory"
         )
 import sys
-sys.path.append(resolve_path("python_packages"))
+try:
+    extra_packages = resolve_path("python_packages")
+except FileNotFoundError:
+    # Standard installs can provide these dependencies directly.
+    pass
+else:
+    sys.path.append(extra_packages)
 
 def robust_zscore(X, eps=1e-6):
     # X: [B, C, T]
@@ -920,13 +926,10 @@ class EEG_GAT(nn.Module):
         self.edge_index = torch.tensor(self.edge_index_list, dtype=torch.long).t().contiguous()
 
     def forward(self, x):
-        batch_size, _, num_channels, num_features = x.size()
-        # Reshape x to (batch_size*num_channels, num_features) to pass through GATConv
-        x = x.view(batch_size*num_channels, num_features)
-        x = self.conv1(x, self.edge_index.to(x.device))
-        x = x.view(batch_size, num_channels, -1)
-        x = x.unsqueeze(1)
-        return x
+        edge_index = self.edge_index.to(x.device)
+        # Apply the same electrode graph independently to each EEG window.
+        encoded = [self.conv1(window, edge_index) for window in x[:, 0]]
+        return torch.stack(encoded, dim=0).unsqueeze(1)
 
 class Enc_eeg(nn.Sequential):
     def __init__(self, n_channels=129, n_times=200, emb_size=40, depth=3, n_classes=4, **kwargs):
