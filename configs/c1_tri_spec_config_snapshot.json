@@ -1,0 +1,133 @@
+{
+  "BANDS_HZ": [
+    [
+      1,
+      4
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      8,
+      13
+    ],
+    [
+      13,
+      30
+    ],
+    [
+      30,
+      45
+    ]
+  ],
+  "BATCH_SIZE": 256,
+  "DEVICE": "cuda",
+  "D_CAP_WIDTHS": [
+    64,
+    128,
+    256
+  ],
+  "D_LRS": [
+    0.0003,
+    0.001
+  ],
+  "D_OPTIMS": [
+    "adamw",
+    "adam"
+  ],
+  "EMA_DECAY": 0.999,
+  "ENABLE_EMA": false,
+  "HUBER_DELTA": 1.0,
+  "INCLUDE_R5_IN_TRAIN": false,
+  "LOSS": "mse",
+  "LR": 0.0003,
+  "MAX_EPOCHS": 100,
+  "MI_BANDS_HZ": [
+    [
+      8,
+      13
+    ],
+    [
+      13,
+      30
+    ]
+  ],
+  "MI_LEFT_IDXS": [],
+  "MI_RIGHT_IDXS": [],
+  "NUM_WORKERS": 8,
+  "N_CHANS": 129,
+  "N_TIMES": 200,
+  "OPTIM": "adamw",
+  "OUTPUT_DIRNAME": "C1_SpecCap",
+  "OUT_DIR": "results/C1_SpecCap",
+  "PATIENCE": 15,
+  "PRECOMP_DIR": "data/data_2s_epoch",
+  "R5_MODE": "both",
+  "R5_VAL_FRAC": 0.5,
+  "RESULTS_DIR": "results",
+  "ROOT": ".",
+  "SEED": 42,
+  "SFREQ": 100.0,
+  "SPECTRAL_MODES": [
+    "bandpower",
+    "ssvep",
+    "mi"
+  ],
+  "SPECTRAL_NORMS": [
+    "none",
+    "z",
+    "train",
+    "z+subject",
+    "z+train",
+    "train+subject",
+    "tri"
+  ],
+  "SSVEP_BW_HZ": 1.0,
+  "SSVEP_FREQS": [
+    20.0,
+    25.0
+  ],
+  "STFT_HOP": 50,
+  "STFT_NFFT": 128,
+  "STFT_WIN": 100,
+  "SUBJECT_LUT_JSON": "results/subject_lut.json",
+  "SUBJECT_STATS_NPZ": "results/subject_stats.npz",
+  "TEST_RELEASE": "R5",
+  "TRAIN_RELEASES": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11"
+  ],
+  "TRI_AUGS": [
+    {
+      "chan_drop_p": 0.0,
+      "tmask_L": 0,
+      "gain_std": 0.0
+    },
+    {
+      "chan_drop_p": 0.1,
+      "tmask_L": 0,
+      "gain_std": 0.0
+    },
+    {
+      "chan_drop_p": 0.0,
+      "tmask_L": 0,
+      "gain_std": 0.02
+    },
+    {
+      "chan_drop_p": 0.1,
+      "tmask_L": 0,
+      "gain_std": 0.02
+    }
+  ],
+  "USE_AMP": true,
+  "WEIGHT_DECAY": 0.0001
+}

@@ -1,0 +1,6 @@
+id,name,arch,norm,aug,tri_out,spec_dim,spec_mult,val_rmse,val_nrmse,test_rmse,test_nrmse,weight_path
+ex_tri_spec|tri|cd0.10-tm0-gn0.02|spec96x1_r42,tri_spec,tri_spec,tri,cd0.10-tm0-gn0.02,48,96,1,nan,nan,0.3647600502456153,0.9295054733555135,results/C1_SpecCap/ex_tri_spec|tri|cd0.10-tm0-gn0.02|spec96x1_r42.pt
+ex_tri_spec|tri|cd0.10-tm0-gn0.02|spec96x2_r42,tri_spec,tri_spec,tri,cd0.10-tm0-gn0.02,48,96,2,0.36472831868379035,0.9294246129093804,0.36472831868379035,0.9294246129093804,results/C1_SpecCap/ex_tri_spec|tri|cd0.10-tm0-gn0.02|spec96x2_r42.pt
+ex_tri_spec|tri|cd0.10-tm0-gn0.02|spec128x1_r42,tri_spec,tri_spec,tri,cd0.10-tm0-gn0.02,48,128,1,0.3622721355488214,0.9231656060198379,0.3622721355488214,0.9231656060198379,results/C1_SpecCap/ex_tri_spec|tri|cd0.10-tm0-gn0.02|spec128x1_r42.pt
+ex_tri_spec|tri|cd0.10-tm0-gn0.02|spec128x2_r42,tri_spec,tri_spec,tri,cd0.10-tm0-gn0.02,48,128,2,0.3639292819610893,0.9273884551485111,0.3639292819610893,0.9273884551485111,results/C1_SpecCap/ex_tri_spec|tri|cd0.10-tm0-gn0.02|spec128x2_r42.pt
+ex_tri_spec|tri|cd0.10-tm0-gn0.02|spec160x1_r42,tri_spec,tri_spec,tri,cd0.10-tm0-gn0.02,48,160,1,0.3643922422275715,0.9285682008507928,0.3643922422275715,0.9285682008507928,results/C1_SpecCap/ex_tri_spec|tri|cd0.10-tm0-gn0.02|spec160x1_r42.pt

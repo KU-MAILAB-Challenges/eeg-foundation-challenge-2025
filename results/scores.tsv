@@ -1,0 +1,9 @@
+source	phase	submission_id	account	display_name	team	model_name	created_utc	overall	c1	c2	note
+codabench_official_dump	warm-up (R5)	380203	suyeonkwak	syk			2025-09-29T06:39:44Z	1.00102	1.00047	1.00126	official
+codabench_official_dump	warm-up (R5)	371410	jmo_kim	jmokim			2025-09-15T10:26:34Z	0.96302	1.00063	0.9469	official
+codabench_official_dump	warm-up (R5)	384530	changmin-lee	Changmin Lee			2025-10-04T10:35:10Z	1.00098	1.00116	1.00089	official
+codabench_official_dump	warm-up (R5)	376236	wooluck98	wooluck98			2025-09-23T03:34:31Z	1.93844	4.13029	0.99907	official
+codabench_official_dump	final (R12)	412733	suyeonkwak	syk	KU_MAILAB	EEG_IRJE	2025-11-03T20:31:44Z	0.98008	0.94021	0.99717	official
+codabench_official_dump	final (R12)	405989	jmo_kim	jmokim	KU_MAILAB	EEG-Models	2025-10-30T06:41:52Z	0.98801	0.94347	1.0071	official
+local_training_log	R5 (val=test)	-		Chang-Min Lee		tri_spec spec128x1_r42	2025-11-03		0.92317		c1_speccap_single_results.csv; optimistic (R5 used for selection)
+local_scoring_predictions.pickle	R5	-		Chang-Min Lee		unknown zip (pickle 2025-11-03 20:06 KST)	2025-11-03T11:06Z	1.11644	1.41224	0.98967	Recovered local scoring output via scripts/local_scoring.py; which zip is not recorded

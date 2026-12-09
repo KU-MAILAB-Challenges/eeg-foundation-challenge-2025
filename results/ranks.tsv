@@ -1,0 +1,13 @@
+source	filter	unit	metric	rank	of	submission_id	account	score	submitted_utc
+official_dump_184	excl_from_2025-11-10	team	overall	13	160	412733	syk	0.98008	2025-11-03 20:31
+official_dump_184	excl_from_2025-11-10	team	c1	17	160	412733	syk	0.94021	2025-11-03 20:31
+official_dump_184	excl_from_2025-11-10	team	c2	9	160	412733	syk	0.99717	2025-11-03 20:31
+official_dump_184	excl_from_2025-11-10	submission	overall	16	177	412733	syk	0.98008	2025-11-03 20:31
+official_dump_184	excl_from_2025-11-10	submission	c1	22	177	412733	syk	0.94021	2025-11-03 20:31
+official_dump_184	excl_from_2025-11-10	submission	c2	12	177	412733	syk	0.99717	2025-11-03 20:31
+top100_table	excl_from_2025-11-10	team	overall	13	80	412733	syk	0.98008	2025-11-03 20:31
+top100_table	excl_from_2025-11-10	team	c1	17	80	412733	syk	0.94021	2025-11-03 20:31
+top100_table	excl_from_2025-11-10	team	c2	8	80	412733	syk	0.99717	2025-11-03 20:31
+top100_table	excl_from_2025-11-10	submission	overall	16	92	412733	syk	0.98008	2025-11-03 20:31
+top100_table	excl_from_2025-11-10	submission	c1	22	92	412733	syk	0.94021	2025-11-03 20:31
+top100_table	excl_from_2025-11-10	submission	c2	11	92	412733	syk	0.99717	2025-11-03 20:31
