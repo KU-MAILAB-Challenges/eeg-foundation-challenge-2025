@@ -1,6 +1,6 @@
 # EEG Foundation Challenge 2025
 
-**KU_MAILAB · Korea University MAI Lab · NeurIPS 2025 Competition Track**
+<a href="https://eeg2025.github.io/"><img src="assets/neurips-2025.svg" width="1000" alt="KU_MAILAB in the NeurIPS 2025 EEG Foundation Challenge: 13th overall, 17th in Challenge 1, and 9th in Challenge 2 based on the organizer snapshot."></a>
 
 Our team tackled two EEG prediction tasks on the Healthy Brain Network benchmark: reaction time per trial and externalizing scores per participant.
 
@@ -15,23 +15,16 @@ Our team tackled two EEG prediction tasks on the Healthy Brain Network benchmark
 
 These are team ranks calculated from the [organizer’s final snapshot](https://github.com/eeg2025/eeg2025.github.io/tree/b6e45f3b731e669dec49f30109b91144007b57a2/codabench_results) for our best overall entry, **EEG_IRJE** (submission **412733**, Suyeon Kwak). Overall score = 0.3 × C1 + 0.7 × C2. The deduplicated ranking retains eligible results through 9 November 2025 KST, including the team-confirmed extension. The snapshot uses one C1-selected entry per participant, which also defines the C2 comparison. Official prize placements are listed separately. [Prize results](https://eeg2025.github.io/leaderboard/) · [Team score table](results/scores.tsv)
 
-<details>
-<summary><strong>Official HBN benchmark diagram and event credits</strong></summary>
-
-<a href="https://eeg2025.github.io/"><img src="https://eeg2025.github.io/assets/img/workflow.png" width="660" alt="HBN EEG recording tasks, release splits, and two competition challenges"></a>
-
 [Organizing institutions](https://eeg2025.github.io/organizers/) · [Meta, challenge sponsor](https://eeg2025.github.io/#sponsors)
 
-</details>
-
-## What is in this repository?
+## Repository contents
 
 | Task | Recovered implementation | Entry point |
 | --- | --- | --- |
 | **C1 · Reaction time** | Local Tri-EEGNeX candidate. Three normalization branches and spectral features. | [Training source](src/c1_tri_spec/) · [Configuration](configs/c1_tri_spec_config_snapshot.json) · [Run script](scripts/c1_run_all.sh) |
 | **C2 · Externalizing** | Recovered single-model candidate with an EEG encoder, auxiliary predictions and gated residual fusion. The final team C2 combined models from Suyeon Kwak and Yebin Choi. | [Candidate source](src/submission_candidate/) · [CascadedEEG reference](https://github.com/ssurxiv/EEG_Challenge/tree/1444ae0302c3a6133649509c4cd8efe154ffceb8) |
 
-The original epoch-building scripts, exact final C1 model, and C2 ensemble procedure remain unavailable. The repo supports reproducing the recovered C1 workflow once matching input epochs are prepared. The C2 reference defaults to EEGNeX; the recovered candidate used a NICE-style encoder.
+The original epoch-building scripts, exact final C1 model, and C2 ensemble procedure remain unavailable. The repo supports reproducing the recovered C1 workflow once matching input epochs are prepared. The C2 training reference uses EEGNeX, while the recovered inference candidate uses a NICE-style encoder. The C2 GAT batch handling has been corrected and checked on synthetic inputs. See the [C2 audit notes](docs/reproduction.md#c2-candidate-inference) for the historical and current behavior.
 
 ## Run the C1 candidate
 
