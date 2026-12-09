@@ -2,7 +2,7 @@
 
 Two EEG prediction tasks on the Healthy Brain Network (HBN) dataset. This repository documents KU_MAILAB’s competition results, the C1 candidate implementation and what can be recovered about the final submission.
 
-[Challenge](https://eeg2025.github.io/) · [Data](https://eeg2025.github.io/data/) · [Codabench](https://www.codabench.org/competitions/9975/) · [Starter kit](https://github.com/eeg2025/startkit) · [2026 challenge](https://neural-interfaces26.github.io/) · [2026 private team entry](https://github.com/LeeChangmin0310/eeg-emg-foundation-challenge-2026)
+[Challenge](https://eeg2025.github.io/) · [Data](https://eeg2025.github.io/data/) · [Codabench](https://www.codabench.org/competitions/9975/) · [Starter kit](https://github.com/eeg2025/startkit) · [2026 challenge](https://neural-interfaces26.github.io/) · [2026 private team entry](https://github.com/KU-MAILAB-Challenges/eeg-emg-foundation-challenge-2026)
 
 ## Results
 
@@ -40,3 +40,4 @@ See the team score table for competition account names.
 ## Citation
 
 For the event and dataset, cite the [official challenge](https://eeg2025.github.io/) and the HBN EEG source linked in its [data documentation](https://eeg2025.github.io/data/). Cite this repository for the candidate implementation once a release version is available. See third-party sources.
+
