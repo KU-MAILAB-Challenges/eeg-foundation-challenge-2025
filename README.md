@@ -1,40 +1,48 @@
-# KU_MAILAB · NeurIPS 2025 EEG Foundation Challenge
+# EEG Foundation Challenge 2025
 
-Two EEG prediction tasks on the Healthy Brain Network (HBN) dataset. This repository documents KU_MAILAB’s competition results, the C1 candidate implementation and what can be recovered about the final submission.
+**KU_MAILAB · Korea University MAI Lab · NeurIPS 2025 Competition Track**
 
-[Challenge](https://eeg2025.github.io/) · [Data](https://eeg2025.github.io/data/) · [Codabench](https://www.codabench.org/competitions/9975/) · [Starter kit](https://github.com/eeg2025/startkit) · [2026 team repository](https://github.com/KU-MAILAB-Challenges/eeg-emg-foundation-challenge-2026)
+Our team tackled two EEG prediction tasks on the Healthy Brain Network benchmark: reaction time per trial and externalizing scores per participant.
+
+[Official challenge](https://eeg2025.github.io/) · [Dataset](https://eeg2025.github.io/data/) · [Codabench](https://www.codabench.org/competitions/9975/) · [Starter kit](https://github.com/eeg2025/startkit) · [2026 team repository](https://github.com/KU-MAILAB-Challenges/eeg-emg-foundation-challenge-2026)
 
 ## Results
 
-| Evaluation | Target | Score ↓ | Team rank |
-| --- | --- | ---: | ---: |
-| Overall | 0.3 × C1 + 0.7 × C2 | **0.98008** | **13 / 160** |
-| Challenge 1 | Trial-level response time from EEG | 0.94021 | 17 / 160 |
-| Challenge 2 | Participant-level externalizing score from EEG | 0.99717 | 9 / 160 |
+| Overall | Challenge 1 · Reaction time | Challenge 2 · Externalizing |
+| :---: | :---: | :---: |
+| **13 / 160 teams** | **17 / 160 teams** | **9 / 160 teams** |
+| 0.98008 ↓ | 0.94021 ↓ | 0.99717 ↓ |
 
-The table uses KU_MAILAB’s best overall entry, **EEG_IRJE** (Codabench submission **412733**, submitted by Suyeon Kwak). The ranks are team calculations from the [organizers’ final data](https://github.com/eeg2025/eeg2025.github.io/tree/b6e45f3b731e669dec49f30109b91144007b57a2/codabench_results). We retain submissions through 9 November 2025 KST, including the team-confirmed extension window, deduplicate teams per metric, and count strictly better scores. The snapshot retains one C1-selected result per participant, which also bounds the C2 comparison. The [official awards](https://eeg2025.github.io/leaderboard/) covered the top 10 teams in C1, the top 3 in C2, and a separate diversity prize. KU_MAILAB received no prize.
+These are team ranks calculated from the [organizer’s final snapshot](https://github.com/eeg2025/eeg2025.github.io/tree/b6e45f3b731e669dec49f30109b91144007b57a2/codabench_results) for our best overall entry, **EEG_IRJE** (submission **412733**, Suyeon Kwak). Overall score = 0.3 × C1 + 0.7 × C2. The deduplicated ranking retains eligible results through 9 November 2025 KST, including the team-confirmed extension. The snapshot uses one C1-selected entry per participant, which also defines the C2 comparison. Official prize placements are listed separately. [Prize results](https://eeg2025.github.io/leaderboard/) · [Team score table](results/scores.tsv)
 
-## Methods and available code
+<details>
+<summary><strong>Official HBN benchmark diagram and event credits</strong></summary>
 
-| Component | What is available |
-| --- | --- |
-| C1 · response time | The local **Tri-EEGNeX + spectral features** candidate uses three normalization branches and a spectral encoder. [Training code](src/c1_tri_spec/) and [settings](configs/c1_tri_spec_config_snapshot.json) are available. Which C1 model was in submission 412733 is unconfirmed. |
-| C2 · externalizing score | The recovered candidate uses an EEG encoder, auxiliary predictions and gated residual fusion. Suyeon Kwak’s [CascadedEEG training reference at 1444ae0](https://github.com/ssurxiv/EEG_Challenge/tree/1444ae0302c3a6133649509c4cd8efe154ffceb8) defaults to EEGNeX. The candidate used a NICE-style encoder. The team reports combining Suyeon Kwak’s and Yebin Choi’s models for final C2. Yebin’s training code and the ensemble procedure are unavailable. |
+<a href="https://eeg2025.github.io/"><img src="https://eeg2025.github.io/assets/img/workflow.png" width="660" alt="HBN EEG recording tasks, release splits, and two competition challenges"></a>
 
-## Reproduction and limitations
+[Organizing institutions](https://eeg2025.github.io/organizers/) · [Meta, challenge sponsor](https://eeg2025.github.io/#sponsors)
 
-**Data and weights are excluded.** Obtain HBN EEG from the official source and retrain using the code and settings. The available material supports work on the local C1 candidate. The full final submission, the original epoch-building scripts and the exact C2 ensemble are unavailable.
+</details>
 
-1. Set up Python 3.11 and install `configs/requirements_c1_train.txt`. Candidate inference also imports `einops` and `torch_geometric`.
-2. Follow the official starter kit to prepare two-second epochs at 100 Hz (0.5–2.5 s after the stimulus). The C1 loader expects `data/data_2s_epoch/R{n}/contrastChangeDetection_ch1.pt` for R1–R11 with `X` of shape `(N, 129, 200)`, response time and subject. The original preprocessing script is unavailable.
-3. Run `bash scripts/c1_run_all.sh c` from the repository root, or follow the [candidate and scoring notes](docs/reproduction.md). R5 was used in candidate selection and local testing. The leaderboard used R12.
+## What is in this repository?
+
+| Task | Recovered implementation | Entry point |
+| --- | --- | --- |
+| **C1 · Reaction time** | Local Tri-EEGNeX candidate. Three normalization branches and spectral features. | [Training source](src/c1_tri_spec/) · [Configuration](configs/c1_tri_spec_config_snapshot.json) · [Run script](scripts/c1_run_all.sh) |
+| **C2 · Externalizing** | Recovered single-model candidate with an EEG encoder, auxiliary predictions and gated residual fusion. The final team C2 combined models from Suyeon Kwak and Yebin Choi. | [Candidate source](src/submission_candidate/) · [CascadedEEG reference](https://github.com/ssurxiv/EEG_Challenge/tree/1444ae0302c3a6133649509c4cd8efe154ffceb8) |
+
+The original epoch-building scripts, exact final C1 model, and C2 ensemble procedure remain unavailable. The repo supports reproducing the recovered C1 workflow once matching input epochs are prepared. The C2 reference defaults to EEGNeX; the recovered candidate used a NICE-style encoder.
+
+## Run the C1 candidate
+
+1. Set up Python 3.11 and install [C1 training requirements](configs/requirements_c1_train.txt). The recovered submission inference also imports `einops` and `torch_geometric`.
+2. Obtain the HBN competition data and use the official starter kit to create two-second epochs at 100 Hz, starting 0.5 s after each stimulus. The C1 loader expects `data/data_2s_epoch/R{n}/contrastChangeDetection_ch1.pt` for R1–R11, with `X` of shape `(N, 129, 200)`, response time, and subject.
+3. From the repository root, run `bash scripts/c1_run_all.sh c`. The recovered candidate used R5 for selection and local testing; the leaderboard used R12.
+
+[Full reproduction notes](docs/reproduction.md) · [Third-party sources](docs/third-party.md)
 
 ## Team
 
-Suyeon Kwak · Jun-Mo Kim · WooHyuk Choi · Yebin Choi · Chang-Min Lee
+**Jun-Mo Kim · WooHyuk Choi · Suyeon Kwak · Yebin Choi · Chang-Min Lee**
 
-See the [team score table](results/scores.tsv) for competition account names.
-
-## Citation
-
-For the event and dataset, cite the [official challenge](https://eeg2025.github.io/) and the HBN EEG source linked in its [data documentation](https://eeg2025.github.io/data/). Cite this repository for the candidate implementation once a release version is available. See [third-party sources](docs/third-party.md).
+Cite the [official challenge](https://eeg2025.github.io/) and the HBN EEG source in its [data documentation](https://eeg2025.github.io/data/) when using the benchmark.
