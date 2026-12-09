@@ -4,7 +4,17 @@ The scripts are from the recovered local C1 candidate. Python and Bash syntax we
 
 From the repository root, run `GPU=0 bash scripts/c1_run_all.sh c` after creating the precomputed epochs described in the README. If the epochs live elsewhere, set `PRECOMP_DIR` to an absolute path. The Stage C configuration and candidate selection scores are in `configs/` and `results/`. The recovered Stage C script had two unclosed quotes and an unset Stage E log variable, corrected in this copy.
 
-The recovered submission entry point, `src/submission_candidate/submission.py`, expects `tri_spec_c1.pt` and one C2 checkpoint. Its C2 implementation uses a NICE-style encoder with `d_eeg=64`, `h_factor=128` and `h_ext=128`. Suyeon Kwak’s pinned reference uses EEGNeX and smaller widths by default. It supplies an example CascadedEEG training routine for R1–R3 (R4 validation, R5 local test). Exact training of the recovered C2 checkpoint, the second C2 model and their final combination remain unavailable. Candidate local scoring is documented by `python scripts/local_scoring.py --help`.
+## C2 candidate inference
+
+`src/submission_candidate/submission.py` contains a single-model C2 candidate alongside the C1 loader. The C2 loader expects the original candidate checkpoint `CH2_251027201612.pt` and EEG windows shaped `B × 129 × 200`. Install the project dependencies plus `einops` and `torch-geometric`. An empty `python_packages/` directory was part of the local ZIP; it is optional in this checkout.
+
+**Batch handling correction.** In the [archived loader](https://github.com/KU-MAILAB-Challenges/eeg-foundation-challenge-2025/blob/406dca962cde9f499c40a30e2c6fdae51ea1b991/src/submission_candidate/submission.py), the GAT flattened all windows together and supplied electrode edges only for the first window. The cleaned loader applies the electrode graph to each window independently. A CPU test with synthetic EEG and identical initialized weights matched the archived single-window output and matched the cleaned single-window output across batch positions. Parameter keys and shapes still load strictly. This check used synthetic weights; accuracy with the historical checkpoint has yet to be measured.
+
+**Training and submitted system.** The candidate uses a NICE-style encoder with `d_eeg=64`, `h_factor=128` and `h_ext=128`. The [pinned training reference](https://github.com/ssurxiv/EEG_Challenge/tree/1444ae0302c3a6133649509c4cd8efe154ffceb8) uses EEGNeX with widths of 32 and applies robust z-scoring and latent layer normalization. The recovered inference candidate skips those normalization calls on its active path. The original NICE training settings remain unverified, so the patch preserves that behavior. The final Codabench 412733 submission combined two models; its exact ensemble and weights are separate from this candidate.
+
+Candidate local scoring is documented by `python scripts/local_scoring.py --help`.
+
+## Leaderboard calculation
 
 For leaderboard ranking, the organizer JSON is the primary input. The raw snapshots are excluded. See the README for the cutoff and ranking rule.
 
