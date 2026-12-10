@@ -24,11 +24,6 @@ Scores above are from **EEG_IRJE** (submission **412733**, Suyeon Kwak), KU_MAIL
 
 ## Methods in this repository
 
-<picture>
-<source media="(max-width: 640px)" srcset="https://github.com/KU-MAILAB-Challenges/eeg-foundation-challenge-2025/raw/main/docs/assets/method-overview-mobile.svg">
-<img src="docs/assets/method-overview.svg" width="860" alt="2025 retained candidates. C1 combines Tri-EEGNeX and spectral features to predict trial reaction time. C2 uses an EEG encoder with gated residual fusion for participant-level externalizing prediction.">
-</picture>
-
 - **C1 · Reaction time.** The recovered Tri-EEGNeX model fuses three differently normalized views of each two-second EEG epoch with spectral features, then regresses reaction time.
 - **C2 · Externalizing.** The recovered single-model loader predicts externalizing scores with a NICE-style EEG encoder, auxiliary predictions and gated residual fusion. The final team submission ensembled two separately trained models.
 
