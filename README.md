@@ -1,6 +1,6 @@
 # EEG Foundation Challenge 2025
 
-<a href="https://eeg2025.github.io/"><img src="assets/neurips-2025.svg" width="1000" alt="KU_MAILAB in the NeurIPS 2025 EEG Foundation Challenge: 13th overall, 17th in Challenge 1, and 9th in Challenge 2 based on the organizer snapshot."></a>
+<img src="https://raw.githubusercontent.com/KU-MAILAB-Challenges/.github/main/profile/assets/challenge-results-2025.svg" width="1080" alt="NeurIPS 2025 Competition Track. KU_MAILAB placed 13th overall, 17th in Challenge 1, and 9th in Challenge 2 among 160 teams.">
 
 Our team tackled two EEG prediction tasks on the Healthy Brain Network benchmark: reaction time per trial and externalizing scores per participant.
 
@@ -13,9 +13,9 @@ Our team tackled two EEG prediction tasks on the Healthy Brain Network benchmark
 | **13 / 160 teams** | **17 / 160 teams** | **9 / 160 teams** |
 | 0.98008 ↓ | 0.94021 ↓ | 0.99717 ↓ |
 
-These are team ranks calculated from the [organizer’s final snapshot](https://github.com/eeg2025/eeg2025.github.io/tree/b6e45f3b731e669dec49f30109b91144007b57a2/codabench_results) for our best overall entry, **EEG_IRJE** (submission **412733**, Suyeon Kwak). Overall score = 0.3 × C1 + 0.7 × C2. The deduplicated ranking retains eligible results through 9 November 2025 KST, including the team-confirmed extension. The snapshot uses one C1-selected entry per participant, which also defines the C2 comparison. Official prize placements are listed separately. [Prize results](https://eeg2025.github.io/leaderboard/) · [Team score table](results/scores.tsv)
+Team ranks were calculated from the [organizers’ published final-phase leaderboard](https://github.com/eeg2025/eeg2025.github.io/tree/b6e45f3b731e669dec49f30109b91144007b57a2/codabench_results). The ranks count each team once per metric and include eligible entries through 9 November 2025 KST. The published leaderboard lists one C1-selected entry per account, which also defines the C2 comparison.
 
-[Organizing institutions](https://eeg2025.github.io/organizers/) · [Meta, challenge sponsor](https://eeg2025.github.io/#sponsors)
+Scores above are from **EEG_IRJE** (submission **412733**, Suyeon Kwak), KU_MAILAB’s best overall entry. The overall score is 0.3 × C1 + 0.7 × C2, with lower scores ranked higher. [Official prize results](https://eeg2025.github.io/leaderboard/) · [Team scores](results/scores.tsv)
 
 ## Repository contents
 
@@ -33,6 +33,12 @@ The original epoch-building scripts, exact final C1 model, and C2 ensemble proce
 3. From the repository root, run `bash scripts/c1_run_all.sh c`. The recovered candidate used R5 for selection and local testing; the leaderboard used R12.
 
 [Full reproduction notes](docs/reproduction.md) · [Third-party sources](docs/third-party.md)
+
+## Organizers and award sponsor
+
+<img src="https://raw.githubusercontent.com/KU-MAILAB-Challenges/.github/main/profile/assets/2025-organizers-sponsors.svg" width="1080" alt="Meta sponsored the awards. Selected organizing institutions: Inria, UC San Diego, Donders Institute and Child Mind Institute.">
+
+[Organizing institutions](https://eeg2025.github.io/#organizing-institutions) · [Award sponsorship](https://eeg2025.github.io/leaderboard/)
 
 ## Team
 
