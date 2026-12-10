@@ -1,6 +1,7 @@
 '''
 python local_scoring.py \
   --submission-zip "path/to/submission.zip" \
+  --trust-submission-code \
   --data-dir "data/hbn_r5_bdf" \
   --output-dir "./" \
   --fast-dev-run
@@ -9,7 +10,12 @@ python local_scoring.py \
 
 # %%
 # Imports
+import json
+import stat
 import sys
+import tempfile
+from contextlib import chdir
+from pathlib import PurePosixPath
 import math
 from pathlib import Path
 import pickle
@@ -48,7 +54,7 @@ BATCH_SIZE = 1
 EPOCH_LEN_S = 2.0
 
 # Use GPU if available
-DEVICE = torch.device("cuda:3" if torch.cuda.is_available() else "cpu")
+DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 # %%
 # dataset wrapper
 
@@ -353,30 +359,61 @@ def scoring(ingestion_output):
 
 # %%
 # Main
-def main(submission_zip, data_dir, output_dir, fast_dev_run=False):
+def extract_submission(submission_zip, work_dir):
+    with zipfile.ZipFile(submission_zip) as archive:
+        names = set()
+        for entry in archive.infolist():
+            name = PurePosixPath(entry.filename)
+            kind = stat.S_IFMT(entry.external_attr >> 16)
+            if (
+                name.is_absolute()
+                or ".." in name.parts
+                or not name.parts
+                or "\\" in entry.filename
+                or ":" in entry.filename
+                or name in names
+                or kind not in (0, stat.S_IFREG, stat.S_IFDIR)
+            ):
+                raise ValueError(f"Unsupported ZIP entry: {entry.filename!r}")
+            names.add(name)
+        if "submission.py" not in archive.namelist():
+            raise ValueError("The ZIP must contain submission.py at its root.")
+        archive.extractall(work_dir)
+
+
+def main(submission_zip, data_dir, output_dir, fast_dev_run=False, *, trust_submission_code=False):
+    if not trust_submission_code:
+        raise ValueError("Scoring executes the ZIP's submission.py. Only use a ZIP you trust.")
+
+    data_dir = str(Path(data_dir).resolve())
+    output_dir = Path(output_dir).resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
     if fast_dev_run:
         print("WARNING: fast_dev_run is enabled, results will not be valid!\n")
 
-    # Unzip and Import
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(submission_zip, "r") as zip_ref:
-        zip_ref.extractall(output_dir)
-    print(f"Extracted submission files to '{output_dir}'")
-    sys.path.insert(0, str(output_dir))
-    from submission import Submission
+    # Keep execution files and relative checkpoint lookups inside the temporary directory.
+    with tempfile.TemporaryDirectory(prefix="eeg-submission-") as work_dir:
+        extract_submission(submission_zip, work_dir)
+        previous_submission = sys.modules.pop("submission", None)
+        sys.path.insert(0, work_dir)
+        try:
+            with chdir(work_dir):
+                from submission import Submission
 
-    # Run ingestion
-    ingestion_output = ingestion(Submission, data_dir, fast_dev_run)
+                ingestion_output = ingestion(Submission, data_dir, fast_dev_run)
+        finally:
+            sys.path.remove(work_dir)
+            sys.modules.pop("submission", None)
+            if previous_submission is not None:
+                sys.modules["submission"] = previous_submission
 
-    # Save predictions
-    output_path = Path(output_dir) / "predictions.pickle"
-    with open(output_path, "wb") as preds_file:
+    output_path = output_dir / "predictions.pickle"
+    with output_path.open("wb") as preds_file:
         pickle.dump(ingestion_output, preds_file)
     print(f"Predictions saved to '{output_path}'")
 
-    # Run scoring
-    scoring(ingestion_output)
+    if not fast_dev_run:
+        print(json.dumps(scoring(ingestion_output), indent=2))
 
 
 if __name__ == "__main__":
@@ -407,6 +444,19 @@ if __name__ == "__main__":
         help="If true, only evaluate the model on one subject. "
         "Useful for checking if a submission zip is valid and runs without errors.",
     )
+    parser.add_argument(
+        "--trust-submission-code",
+        action="store_true",
+        help="Confirm that you trust the ZIP's Python code and checkpoint files.",
+    )
     args = parser.parse_args()
+    if not args.trust_submission_code:
+        parser.error("scoring executes the ZIP's Python code; only pass --trust-submission-code for a trusted ZIP.")
 
-    main(args.submission_zip, args.data_dir, args.output_dir, args.fast_dev_run)
+    main(
+        args.submission_zip,
+        args.data_dir,
+        args.output_dir,
+        args.fast_dev_run,
+        trust_submission_code=args.trust_submission_code,
+    )
