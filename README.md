@@ -24,7 +24,10 @@ Scores above are from **EEG_IRJE** (submission **412733**, Suyeon Kwak), KU_MAIL
 
 ## Methods in this repository
 
+<picture>
+<source media="(max-width: 640px)" srcset="https://github.com/KU-MAILAB-Challenges/eeg-foundation-challenge-2025/raw/main/docs/assets/method-overview-mobile.svg">
 <img src="docs/assets/method-overview.svg" width="860" alt="2025 retained candidates. C1 combines Tri-EEGNeX and spectral features to predict trial reaction time. C2 uses an EEG encoder with gated residual fusion for participant-level externalizing prediction.">
+</picture>
 
 - **C1 · Reaction time.** The recovered Tri-EEGNeX model fuses three differently normalized views of each two-second EEG epoch with spectral features, then regresses reaction time.
 - **C2 · Externalizing.** The recovered single-model loader predicts externalizing scores with a NICE-style EEG encoder, auxiliary predictions and gated residual fusion. The final team submission ensembled two separately trained models.
@@ -54,6 +57,6 @@ The original epoch-building scripts, exact final C1 model, and C2 ensemble proce
 
 ## Team
 
-[Jun-Mo&nbsp;Kim](https://www.linkedin.com/in/jun-mo-kim-2b7163202/)&emsp;[WooHyuk&nbsp;Choi](https://www.linkedin.com/in/woohyeok-choi-91b725285/)&emsp;[Suyeon&nbsp;Kwak](https://www.linkedin.com/in/suyeon-kwak-79b321368/)&emsp;[Yebin&nbsp;Choi](https://www.linkedin.com/in/yebin-choi-51601b30a/)&emsp;[Chang-Min&nbsp;Lee](https://www.linkedin.com/in/changmin-lee-brightjade/)
+[Jun-&#8288;Mo&nbsp;Kim](https://www.linkedin.com/in/jun-mo-kim-2b7163202/)&emsp;[WooHyuk&nbsp;Choi](https://www.linkedin.com/in/woohyeok-choi-91b725285/)&emsp;[Suyeon&nbsp;Kwak](https://www.linkedin.com/in/suyeon-kwak-79b321368/)&emsp;[Yebin&nbsp;Choi](https://www.linkedin.com/in/yebin-choi-51601b30a/)&emsp;[Chang-&#8288;Min&nbsp;Lee](https://www.linkedin.com/in/changmin-lee-brightjade/)
 
 Cite the [official challenge](https://eeg2025.github.io/) and the HBN EEG source in its [data documentation](https://eeg2025.github.io/data/) when using the benchmark.
