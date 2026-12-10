@@ -1,8 +1,8 @@
 # EEG Foundation Challenge 2025
 
-<img src="https://raw.githubusercontent.com/KU-MAILAB-Challenges/.github/main/profile/assets/challenge-standing-2025.svg" width="1080" alt="NeurIPS 2025 Competition Track. KU_MAILAB placed in the top 8.1% overall (13 of 160 teams), top 10.6% in reaction time (17 of 160), and top 5.6% in externalizing scores (9 of 160).">
+<img src="https://raw.githubusercontent.com/KU-MAILAB-Challenges/.github/main/profile/assets/challenge-standings-2025.svg" width="1080" alt="NeurIPS 2025 Competition Track. KU_MAILAB placed in the top 8.1% overall (13 of 160 teams), top 10.6% in reaction time (17 of 160), and top 5.6% in externalizing scores (9 of 160).">
 
-Our team tackled two EEG prediction tasks on the Healthy Brain Network benchmark: reaction time per trial and externalizing scores per participant.
+We tackled two prediction tasks on the Healthy Brain Network EEG benchmark: trial-level reaction time and participant-level externalizing behavior scores. The dataset contains recordings from over 3,000 participants across six cognitive tasks.
 
 [Official challenge](https://eeg2025.github.io/) · [Dataset](https://eeg2025.github.io/data/) · [Codabench](https://www.codabench.org/competitions/9975/) · [Starter kit](https://github.com/eeg2025/startkit) · [2026 team repository](https://github.com/KU-MAILAB-Challenges/eeg-emg-foundation-challenge-2026)
 
@@ -12,6 +12,8 @@ Our team tackled two EEG prediction tasks on the Healthy Brain Network benchmark
 | :---: | :---: | :---: |
 | **Top 8.1%** (13/160) | **Top 10.6%** (17/160) | **Top 5.6%** (9/160) |
 | 0.98008 ↓ | 0.94021 ↓ | 0.99717 ↓ |
+
+The [organizers reported 1,183 team and individual entrants across the event](https://eeg2025.github.io/leaderboard/). The table uses the 160 teams with eligible final-phase results.
 
 Top percentages are team rank divided by the number of ranked teams. Team ranks were calculated from the [organizers’ published final-phase leaderboard](https://github.com/eeg2025/eeg2025.github.io/tree/b6e45f3b731e669dec49f30109b91144007b57a2/codabench_results). The ranks count each team once per metric and include eligible entries through 9 November 2025 KST. The published leaderboard lists one C1-selected entry per account, which also defines the C2 comparison.
 
