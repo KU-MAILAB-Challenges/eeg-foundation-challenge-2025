@@ -1,6 +1,6 @@
 # EEG Foundation Challenge 2025
 
-<img src="https://raw.githubusercontent.com/KU-MAILAB-Challenges/.github/main/profile/assets/challenge-results-2025.svg" width="1080" alt="NeurIPS 2025 Competition Track. KU_MAILAB placed 13th overall, 17th in Challenge 1, and 9th in Challenge 2 among 160 teams.">
+<img src="https://raw.githubusercontent.com/KU-MAILAB-Challenges/.github/main/profile/assets/challenge-standing-2025.svg" width="1080" alt="NeurIPS 2025 Competition Track. KU_MAILAB placed in the top 8.1% overall (13 of 160 teams), top 10.6% in reaction time (17 of 160), and top 5.6% in externalizing scores (9 of 160).">
 
 Our team tackled two EEG prediction tasks on the Healthy Brain Network benchmark: reaction time per trial and externalizing scores per participant.
 
@@ -10,10 +10,10 @@ Our team tackled two EEG prediction tasks on the Healthy Brain Network benchmark
 
 | Overall | Challenge 1 · Reaction time | Challenge 2 · Externalizing |
 | :---: | :---: | :---: |
-| **13 / 160 teams** | **17 / 160 teams** | **9 / 160 teams** |
+| **Top 8.1%** (13/160) | **Top 10.6%** (17/160) | **Top 5.6%** (9/160) |
 | 0.98008 ↓ | 0.94021 ↓ | 0.99717 ↓ |
 
-Team ranks were calculated from the [organizers’ published final-phase leaderboard](https://github.com/eeg2025/eeg2025.github.io/tree/b6e45f3b731e669dec49f30109b91144007b57a2/codabench_results). The ranks count each team once per metric and include eligible entries through 9 November 2025 KST. The published leaderboard lists one C1-selected entry per account, which also defines the C2 comparison.
+Top percentages are team rank divided by the number of ranked teams. Team ranks were calculated from the [organizers’ published final-phase leaderboard](https://github.com/eeg2025/eeg2025.github.io/tree/b6e45f3b731e669dec49f30109b91144007b57a2/codabench_results). The ranks count each team once per metric and include eligible entries through 9 November 2025 KST. The published leaderboard lists one C1-selected entry per account, which also defines the C2 comparison.
 
 Scores above are from **EEG_IRJE** (submission **412733**, Suyeon Kwak), KU_MAILAB’s best overall entry. The overall score is 0.3 × C1 + 0.7 × C2, with lower scores ranked higher. [Official prize results](https://eeg2025.github.io/leaderboard/) · [Team scores](results/scores.tsv)
 
