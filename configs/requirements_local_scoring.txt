@@ -1,0 +1,7 @@
+# Python 3.11+. Use a separate environment from C1 training.
+braindecode==1.2.0
+eegdash==0.3.8
+scikit-learn>=1.7,<2
+torch>=2.7.1,<3
+einops>=0.8,<1
+torch-geometric>=2.6,<3
