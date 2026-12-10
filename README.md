@@ -1,6 +1,9 @@
 # EEG Foundation Challenge 2025
 
+<picture>
+<source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/KU-MAILAB-Challenges/.github/main/profile/assets/challenge-standings-2025-mobile.svg">
 <img src="https://raw.githubusercontent.com/KU-MAILAB-Challenges/.github/main/profile/assets/challenge-standings-2025.svg" width="1080" alt="NeurIPS 2025 Competition Track. KU_MAILAB placed in the top 8.1% overall (13 of 160 teams), top 10.6% in reaction time (17 of 160), and top 5.6% in externalizing scores (9 of 160).">
+</picture>
 
 We tackled two prediction tasks on the Healthy Brain Network EEG benchmark: trial-level reaction time and participant-level externalizing behavior scores. The dataset contains recordings from over 3,000 participants across six cognitive tasks.
 
@@ -44,6 +47,6 @@ The original epoch-building scripts, exact final C1 model, and C2 ensemble proce
 
 ## Team
 
-**Jun-Mo Kim · WooHyuk Choi · Suyeon Kwak · Yebin Choi · Chang-Min Lee**
+[Jun-Mo Kim](https://www.linkedin.com/in/jun-mo-kim-2b7163202/) · [WooHyuk Choi](https://www.linkedin.com/in/woohyeok-choi-91b725285/) · [Suyeon Kwak](https://github.com/ssurxiv) · [Yebin Choi](https://www.linkedin.com/in/yebin-choi-51601b30a/) · [Chang-Min Lee](https://www.linkedin.com/in/changmin-lee-brightjade/)
 
 Cite the [official challenge](https://eeg2025.github.io/) and the HBN EEG source in its [data documentation](https://eeg2025.github.io/data/) when using the benchmark.
