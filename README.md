@@ -1,10 +1,10 @@
 # EEG Foundation Challenge 2025
 
-**NeurIPS 2025 Competition Track** · Challenge winner spotlight at [Foundation Models for the Brain and Body](https://brainbodyfm-workshop.github.io/2025/)
+**NeurIPS 2025 Competition Track**
 
 <picture>
-<source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/KU-MAILAB-Challenges/.github/main/profile/assets/challenge-highlights-2025-mobile.svg">
-<img src="https://raw.githubusercontent.com/KU-MAILAB-Challenges/.github/main/profile/assets/challenge-highlights-2025.svg" width="1080" alt="NeurIPS 2025 Competition Track. The Foundation Models for the Brain and Body workshop hosted the challenge winner spotlight. KU_MAILAB placed in the top 8.1% overall (13 of 160 teams), top 10.6% in reaction time (17 of 160), and top 5.6% in externalizing scores (9 of 160).">
+<source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/KU-MAILAB-Challenges/.github/main/profile/assets/challenge-results-final-2025-mobile.svg">
+<img src="https://raw.githubusercontent.com/KU-MAILAB-Challenges/.github/main/profile/assets/challenge-results-final-2025.svg" width="1080" alt="NeurIPS 2025 Competition Track. KU_MAILAB placed in the top 8.1% overall (13 of 160 teams), top 10.6% in reaction time (17 of 160), and top 5.6% in externalizing scores (9 of 160).">
 </picture>
 
 We tackled two prediction tasks on the Healthy Brain Network EEG benchmark: trial-level reaction time and participant-level externalizing behavior scores. The dataset contains recordings from over 3,000 participants across six cognitive tasks.
