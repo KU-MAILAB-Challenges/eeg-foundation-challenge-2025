@@ -25,10 +25,19 @@ The table shows KU_MAILAB’s best overall submission (**412733**). The overall 
 
 Team ranks and percentages are calculated from the published final-phase export. They count each of the 160 eligible teams once per metric through 9 November 2025 KST. The export reports one C1-selected submission per account, which also defines the C2 comparison. The organizers awarded C1 and C2 separately. [Final-phase leaderboard export](https://github.com/eeg2025/eeg2025.github.io/tree/b6e45f3b731e669dec49f30109b91144007b57a2/codabench_results) · [Official prize results](https://eeg2025.github.io/leaderboard/)
 
-## Methods in this repository
+## Tasks and methods
 
-- **C1 · Reaction time.** Tri-EEGNeX fuses three differently normalized views of each two-second EEG epoch with spectral features for regression.
-- **C2 · Externalizing.** The available inference candidate uses a NICE-style EEG encoder, auxiliary predictions and gated residual fusion. The team’s final C2 submission used a two-model ensemble.
+### C1 · Reaction time
+
+Predict how quickly a participant responds to a contrast change in a visual stimulus. The organizer’s example shows the stimulus changes, button presses and feedback in a Contrast Change Detection trial sequence.
+
+<a href="https://eeg2025.github.io/assets/img/image-2.jpg"><img src="https://eeg2025.github.io/assets/img/image-2.jpg" width="760" alt="Official Contrast Change Detection trial timeline showing left and right contrast increases, participant button presses and feedback."></a>
+
+The Tri-EEGNeX candidate fuses three differently normalized views of each two-second EEG epoch with spectral features for regression. [Official task and figure](https://eeg2025.github.io/data/#task-specific-procedures)
+
+### C2 · Externalizing
+
+Predict a participant-level externalizing score derived from the Child Behavior Checklist using EEG. The available inference candidate uses a NICE-style EEG encoder with gated residual fusion. The final team submission used a two-model ensemble. [Official target description](https://eeg2025.github.io/data/#psychopathology-dimensions-and-demographics)
 
 ### Source and entry points
 
