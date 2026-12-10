@@ -89,15 +89,18 @@ class DatasetWrapper(BaseDataset):
 # %%
 # Scoring functions
 def nrmse(y_trues, y_preds):
-    """Normalized RMSE using difference between max and min values"""
-    return rmse(y_trues, y_preds) / y_trues.std()
+    """Normalize RMSE by the standard deviation of the targets."""
+    spread = y_trues.std() if y_trues.size >= 2 else 0.0
+    if not np.isfinite(spread) or spread <= 0:
+        raise ValueError("Local NRMSE requires finite targets with nonzero variance.")
+    return rmse(y_trues, y_preds) / spread
 
 
 def score_challenge1(y_trues, y_preds):
     """Returns the score for challenge 1: response time prediction"""
-    sc_rmse = rmse(y_trues, y_preds)
     sc_nrmse = nrmse(y_trues, y_preds)
-    sc_r2 = -r2_score(y_trues, y_preds)
+    sc_rmse = rmse(y_trues, y_preds)
+    sc_r2 = r2_score(y_trues, y_preds)
 
     print("Challenge 1 Scores:")
     print(f"RMSE: {sc_rmse:.4f}")
@@ -108,9 +111,9 @@ def score_challenge1(y_trues, y_preds):
 
 def score_challenge2(y_trues, y_preds):
     """Returns the score for challenge 2: externalizing score prediction"""
-    sc_rmse = rmse(y_trues, y_preds)
     sc_nrmse = nrmse(y_trues, y_preds)
-    sc_r2 = -r2_score(y_trues, y_preds)
+    sc_rmse = rmse(y_trues, y_preds)
+    sc_r2 = r2_score(y_trues, y_preds)
 
     print("Challenge 2 Scores:")
     print(f"RMSE: {sc_rmse:.4f}")
@@ -231,7 +234,7 @@ def ingestion(Submission, data_dir, fast_dev_run=False):
             y_preds.append(y_pred.detach().cpu().numpy()[0][0])
             y_trues.append(y.detach().cpu().numpy()[0][0])
     challenge_1_y_preds = np.array(y_preds)
-    challenge_1_y_trues = np.squeeze(np.array(y_trues))
+    challenge_1_y_trues = np.array(y_trues)
     assert len(challenge_1_y_preds) == len(challenge_1_y_trues)
     '''
     meta_df = dataset_3.get_metadata()  # BaseConcatDataset: 윈도우 단위 메타데이터 DataFrame
