@@ -1,20 +1,25 @@
-# Candidate reproduction
+# Running the 2025 candidates
 
-The scripts are from the recovered local C1 candidate. Python and Bash syntax were checked in the review copy. No training or final Codabench replay was run during this cleanup.
+## C1 training
 
-From the repository root, run `GPU=0 bash scripts/c1_run_all.sh c` after creating the precomputed epochs described in the README. If the epochs live elsewhere, set `PRECOMP_DIR` to an absolute path. The Stage C configuration and candidate selection scores are in `configs/` and `results/`. The recovered Stage C script had two unclosed quotes and an unset Stage E log variable, corrected in this copy.
+Install [C1 training dependencies](../configs/requirements_c1_train.txt) in Python 3.11. Use the [official starter kit](https://github.com/eeg2025/startkit) and [HBN data](https://eeg2025.github.io/data/) to prepare 100 Hz, two-second EEG windows starting 0.5 seconds after each stimulus. Provide `X` (shape `N × 129 × 200`), reaction times and subject IDs in `R{n}/contrastChangeDetection_ch1.pt` under the epoch directory. The candidate uses R1–R11, with R5 for local selection.
+
+From the repository root, run the spectral-capacity sweep.
+
+```bash
+export PRECOMP_DIR=/absolute/path/to/precomputed-epochs
+GPU=0 bash scripts/c1_run_all.sh c
+```
 
 ## C2 candidate inference
 
-`src/submission_candidate/submission.py` contains a single-model C2 candidate alongside the C1 loader. The C2 loader expects the original candidate checkpoint `CH2_251027201612.pt` and EEG windows shaped `B × 129 × 200`. For candidate inference, install the dedicated scoring dependencies described below. An empty `python_packages/` directory was part of the local ZIP; it is optional in this checkout.
+The [candidate loader](../src/submission_candidate/submission.py) predicts the HBN externalizing factor. Install [scoring dependencies](../configs/requirements_local_scoring.txt) in a separate Python environment. Place the matching `CH2_251027201612.pt` checkpoint in the repository root or alongside the loader. Load `Submission(100, device).get_model_challenge_2()` with `device` set to the desired PyTorch device, and pass a batch of 129-channel, 200-sample windows.
 
-**Batch handling correction.** In the [archived loader](https://github.com/KU-MAILAB-Challenges/eeg-foundation-challenge-2025/blob/406dca962cde9f499c40a30e2c6fdae51ea1b991/src/submission_candidate/submission.py), the GAT flattened all windows together and supplied electrode edges only for the first window. The cleaned loader applies the electrode graph to each window independently. A CPU test with synthetic EEG and identical initialized weights matched the archived single-window output and matched the cleaned single-window output across batch positions. Parameter keys and shapes still load strictly. This check used synthetic weights; accuracy with the historical checkpoint has yet to be measured.
-
-**Training and submitted system.** The candidate uses a NICE-style encoder with `d_eeg=64`, `h_factor=128` and `h_ext=128`. The [pinned training reference](https://github.com/ssurxiv/EEG_Challenge/tree/1444ae0302c3a6133649509c4cd8efe154ffceb8) uses EEGNeX with widths of 32 and applies robust z-scoring and latent layer normalization. The recovered inference candidate skips those normalization calls on its active path. The original NICE training settings remain unverified, so the patch preserves that behavior. The final Codabench 412733 submission combined two models; its exact ensemble and weights are separate from this candidate.
+The [training reference](https://github.com/ssurxiv/EEG_Challenge/tree/1444ae0302c3a6133649509c4cd8efe154ffceb8) documents CascadedEEG with an EEGNeX encoder. The available candidate uses a NICE-style encoder. The [historical notes](https://github.com/KU-MAILAB-Challenges/eeg-foundation-challenge-2025/blob/8d22441d13d008daa0b90fa092a104f23d53a2d3/docs/reproduction.md#c2-candidate-inference) record the batch handling check and the distinction from the submitted ensemble.
 
 ## Local scoring
 
-Use Python 3.11 or newer in a separate environment. Install the compatible EEGDash and Braindecode versions from [`configs/requirements_local_scoring.txt`](../configs/requirements_local_scoring.txt).
+Use Python 3.11 or newer and a submission ZIP you trust. The scorer executes the ZIP’s Python code and loads its checkpoints.
 
 ```bash
 python -m pip install -r configs/requirements_local_scoring.txt
@@ -23,10 +28,14 @@ python scripts/local_scoring.py --submission-zip /path/to/submission.zip \
   --trust-submission-code --fast-dev-run
 ```
 
-The scorer executes `submission.py` and loads its checkpoints. Use a ZIP you built or obtained from a trusted source. The smoke run uses one participant and skips score calculation. Remove `--fast-dev-run` to calculate local scores for the available data.
+The fast run checks one participant and skips scoring. Omit `--fast-dev-run` to calculate local scores.
 
 ## Leaderboard calculation
 
-For leaderboard ranking, the organizer JSON is the primary input. The raw snapshots are excluded. See the README for the cutoff and ranking rule.
+Download `leaderboard_phase_16262.json` from the [organizer export](https://github.com/eeg2025/eeg2025.github.io/tree/b6e45f3b731e669dec49f30109b91144007b57a2/codabench_results) and run:
 
-Download the linked organizer JSON and run `python results/compute_ranks.py /path/to/leaderboard_phase_16262.json` to regenerate the rank output.
+```bash
+python results/compute_ranks.py /path/to/leaderboard_phase_16262.json
+```
+
+The team comparison uses eligible entries through 9 November 2025 KST, grouping by team and choosing the best score for each reported metric. The export retains one C1-selected row per account. The [official prize results](https://eeg2025.github.io/leaderboard/) list C1 and C2 separately.

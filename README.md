@@ -12,7 +12,7 @@ The **NeurIPS 2025 Competition Track** event drew **1,183 team and individual en
 <img src="assets/challenge-partners.webp" width="1080" alt="Award sponsor: Meta. Selected organizing institutions: Inria, UC San Diego, Radboud University and Child Mind Institute.">
 </picture>
 
-Meta sponsored the awards. The competition’s organizers included Inria, UC San Diego, Radboud University and Child Mind Institute. [Organizing institutions and sponsorship](https://eeg2025.github.io/#sponsors)
+[Organizing institutions and sponsorship](https://eeg2025.github.io/#sponsors)
 
 ## Results
 
@@ -21,9 +21,7 @@ Meta sponsored the awards. The competition’s organizers included Inria, UC San
 | **Top 8.1%** (13/160) | **Top 10.6%** (17/160) | **Top 5.6%** (9/160) |
 | 0.98008 ↓ | 0.94021 ↓ | 0.99717 ↓ |
 
-The table shows KU_MAILAB’s best overall submission (**412733**). The overall score is 0.3 × C1 + 0.7 × C2. Lower scores rank higher. [Team submission scores](results/scores.tsv)
-
-Team ranks and percentages are calculated from the published final-phase export. They count each of the 160 eligible teams once per metric through 9 November 2025 KST. The export reports one C1-selected submission per account, which also defines the C2 comparison. The organizers awarded C1 and C2 separately. [Final-phase leaderboard export](https://github.com/eeg2025/eeg2025.github.io/tree/b6e45f3b731e669dec49f30109b91144007b57a2/codabench_results) · [Official prize results](https://eeg2025.github.io/leaderboard/)
+Scores are from KU_MAILAB’s best overall submission (**412733**). Overall score is 0.3 × C1 + 0.7 × C2. Team rankings use the 160 eligible teams through 9 November 2025 KST. The export selects one C1 entry per account for both task comparisons. [Team scores](results/scores.tsv) · [Ranking procedure](docs/reproduction.md#leaderboard-calculation) · [Official prize results](https://eeg2025.github.io/leaderboard/)
 
 ## Tasks and methods
 
@@ -35,9 +33,19 @@ Predict how quickly a participant responds to a contrast change in a visual stim
 
 The Tri-EEGNeX candidate fuses three differently normalized views of each two-second EEG epoch with spectral features for regression. [Official task and figure](https://eeg2025.github.io/data/#task-specific-procedures)
 
-### C2 · Externalizing
+### C2 · Externalizing factor prediction
 
-Predict a participant-level externalizing score derived from the Child Behavior Checklist using EEG. The available inference candidate uses a NICE-style EEG encoder with gated residual fusion. The final team submission used a two-model ensemble. [Official target description](https://eeg2025.github.io/data/#psychopathology-dimensions-and-demographics)
+Use EEG recorded across HBN tasks to estimate one continuous externalizing score per participant. The target comes from the parent-reported Child Behavior Checklist and measures outward-directed behaviors such as impulsivity and rule-breaking. [Official task](https://eeg2025.github.io/#challenge-2-externalizing-factor-prediction-subject-invariant-representation) · [Target definition](https://eeg2025.github.io/data/#psychopathology-dimensions-and-demographics)
+
+```mermaid
+flowchart LR
+    EEG["HBN-EEG across tasks"] --> Model["EEG regression"]
+    Model --> Score["Predicted externalizing score"]
+    CBCL["Parent-reported CBCL"] --> Target["Externalizing factor target"]
+    Target -. Training label .-> Model
+```
+
+The final team submission ensembled two models. This repository provides a single-model candidate that uses a NICE-style EEG encoder and gated residual fusion. [Candidate inference](docs/reproduction.md#c2-candidate-inference)
 
 ### Source and entry points
 
@@ -46,15 +54,9 @@ Predict a participant-level externalizing score derived from the Child Behavior 
 | **C1 · Reaction time** | Tri-EEGNeX candidate training workflow | [Training source](src/c1_tri_spec/)<br>[Configuration](configs/c1_tri_spec_config_snapshot.json)<br>[Run script](scripts/c1_run_all.sh) |
 | **C2 · Externalizing** | Single-model inference candidate | [Candidate source](src/submission_candidate/)<br>[C2 notes and training reference](docs/reproduction.md#c2-candidate-inference) |
 
-The original epoch-building scripts, exact final C1 model, and C2 ensemble procedure remain unavailable. The repo supports reproducing the recovered C1 workflow once matching input epochs are prepared. The C2 training reference uses EEGNeX, while the recovered inference candidate uses a NICE-style encoder. The C2 GAT batch handling has been corrected and checked on synthetic inputs. See the [C2 audit notes](docs/reproduction.md#c2-candidate-inference) for the historical and current behavior.
+## Run the candidates
 
-## Run the C1 candidate
-
-1. Set up Python 3.11 and install [C1 training requirements](configs/requirements_c1_train.txt). The recovered submission inference also imports `einops` and `torch_geometric`.
-2. Obtain the [HBN competition data](https://eeg2025.github.io/data/) and use the [official starter kit](https://github.com/eeg2025/startkit) to create two-second epochs at 100 Hz, starting 0.5 s after each stimulus. The C1 loader expects `data/data_2s_epoch/R{n}/contrastChangeDetection_ch1.pt` for R1–R11, with `X` of shape `(N, 129, 200)`, response time, and subject.
-3. From the repository root, run `bash scripts/c1_run_all.sh c`. The recovered candidate used R5 for selection and local testing; the leaderboard used R12.
-
-[Full&nbsp;reproduction&nbsp;notes](docs/reproduction.md)&emsp;[Third-party&nbsp;sources](docs/third-party.md)
+The run guide covers C1 training on prepared epochs, C2 inference with its matching checkpoint and local scoring. [Run guide](docs/reproduction.md) · [Official starter kit](https://github.com/eeg2025/startkit) · [Third-party sources](docs/third-party.md)
 
 ## Team
 
