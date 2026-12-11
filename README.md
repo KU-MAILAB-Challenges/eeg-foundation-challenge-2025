@@ -23,25 +23,37 @@ The **NeurIPS 2025 Competition Track** event drew **1,183 team and individual en
 
 Scores are from KU_MAILAB’s best overall submission (**412733**). Overall score is 0.3 × C1 + 0.7 × C2. Team rankings use the 160 eligible teams through 9 November 2025 KST. The export selects one C1 entry per account for both task comparisons. [Team scores](results/scores.tsv) · [Ranking procedure](docs/reproduction.md#leaderboard-calculation) · [Official prize results](https://eeg2025.github.io/leaderboard/)
 
-## Competition tasks
+## Dataset and competition tasks
 
-Both tasks used Healthy Brain Network EEG and normalized RMSE (nRMSE).
+The **Healthy Brain Network EEG (HBN-EEG)** dataset covers more than 3,000 participants across six recording tasks. The active/passive distinction describes what participants did while EEG was recorded. [Dataset guide](https://neuromechanist.github.io/data/hbn/) · [Task demonstration](https://youtu.be/tOW2Vu2zHoU)
 
-| Challenge | EEG input | Prediction target |
+| HBN-EEG recordings | Participant activity | Tasks |
 | --- | --- | --- |
-| **C1 · Reaction time** | Contrast Change Detection (CCD) EEG | Reaction time for each trial |
-| **C2 · Externalizing factor** | HBN-EEG recordings | Continuous participant-level externalizing factor derived from the parent-reported Child Behavior Checklist (CBCL) |
-
-[C1 task](https://eeg2025.github.io/#challenge-1-cross-task-transfer-learning) · [C2 task](https://eeg2025.github.io/#challenge-2-externalizing-factor-prediction-subject-invariant-representation) · [Evaluation rules](https://eeg2025.github.io/rules/#evaluation-criteria) · [CBCL target definition](https://eeg2025.github.io/data/#psychopathology-dimensions-and-demographics) · [CCD trial timeline](https://eeg2025.github.io/data/#task-specific-procedures)
+| **Passive** | Watch or rest without a response | Resting State, Surround Suppression, Movie Watching |
+| **Active** | Respond with a mouse click | Contrast Change Detection, Sequence Learning, Symbol Search |
 
 <details>
-<summary>HBN-EEG dataset and splits</summary>
+<summary>Passive recording example · Resting State</summary>
 
-[![HBN-EEG recording paradigms, available participant measures and competition data splits.](https://eeg2025.github.io/assets/img/workflow.png)](https://eeg2025.github.io/assets/img/workflow.png)
+<a href="https://eeg2025.github.io/data/#task-specific-procedures"><img src="https://eeg2025.github.io/assets/img/image.png" width="760" alt="HBN-EEG resting-state recording timeline with alternating eyes-open and eyes-closed periods."></a>
 
-Figure 1 in the [challenge proposal](https://arxiv.org/pdf/2506.19141v3#page=2) shows the available dataset measures and splits.
+Eyes-open and eyes-closed periods are cued during EEG recording. [HBN-EEG paper, Figure 4](https://www.biorxiv.org/content/10.1101/2024.10.03.615261v2.full.pdf#page=5)
 
 </details>
+
+### C1 · Predict reaction time from a visual trial
+
+In **Contrast Change Detection (CCD)**, the participant responds as soon as one of two overlapping patterns increases in contrast. The model predicts the time from that contrast change to the response, **one value per trial**, from the EEG. [Official C1 task](https://eeg2025.github.io/#challenge-1-cross-task-transfer-learning)
+
+<a href="https://eeg2025.github.io/assets/img/image-2.jpg"><img src="https://eeg2025.github.io/assets/img/image-2.jpg" width="760" alt="Contrast Change Detection trial timeline showing the stimulus contrast increase, the participant's mouse response and the feedback."></a>
+
+CCD trial timeline from [HBN-EEG, Figure 6](https://www.biorxiv.org/content/10.1101/2024.10.03.615261v2.full.pdf#page=7), as shown in the [competition data guide](https://eeg2025.github.io/data/#task-specific-procedures).
+
+### C2 · Predict an externalizing score from EEG
+
+The prediction target is **one continuous score per participant**. It summarizes outward-directed behaviors such as impulsivity and is derived from the parent-reported Child Behavior Checklist (CBCL). The model estimates this questionnaire-derived score using EEG. [Official C2 task](https://eeg2025.github.io/#challenge-2-externalizing-factor-prediction-subject-invariant-representation) · [CBCL target definition](https://eeg2025.github.io/data/#psychopathology-dimensions-and-demographics)
+
+Both challenges were scored with [normalized RMSE](https://eeg2025.github.io/rules/#evaluation-criteria).
 
 ## Team methods and code
 
@@ -61,6 +73,10 @@ The run guide covers C1 training on prepared epochs, C2 inference with its match
 
 [Jun-&#8288;Mo&nbsp;Kim](https://www.linkedin.com/in/jun-mo-kim-2b7163202/)&emsp;[WooHyuk&nbsp;Choi](https://www.linkedin.com/in/woohyeok-choi-91b725285/)&emsp;[Suyeon&nbsp;Kwak](https://www.linkedin.com/in/suyeon-kwak-79b321368/)&emsp;[Yebin&nbsp;Choi](https://www.linkedin.com/in/yebin-choi-51601b30a/)&emsp;[Chang-&#8288;Min&nbsp;Lee](https://www.linkedin.com/in/changmin-lee-brightjade/)
 
-Cite the [official challenge](https://eeg2025.github.io/) and the HBN EEG source in its [data documentation](https://eeg2025.github.io/data/) when using the benchmark.
+## References
+
+- **Challenge.** [Aristimunha et al., EEG Foundation Challenge proposal](https://arxiv.org/abs/2506.19141) · [Final competition tasks](https://eeg2025.github.io/#competition-tasks) · [Starter kit](https://github.com/eeg2025/startkit)
+- **Dataset.** [Shirazi et al., HBN-EEG data paper](https://doi.org/10.1101/2024.10.03.615261) · [HBN-EEG dataset and experiments](https://neuromechanist.github.io/data/hbn/) · [Competition data guide](https://eeg2025.github.io/data/) · [Original Healthy Brain Network study](https://doi.org/10.1038/sdata.2017.181)
+- **Implementation.** [EEGNeX](https://braindecode.org/2.0/generated/braindecode.models.EEGNeX.html) · [Code sources and C2 training reference](docs/third-party.md)
 
 [2025 workshop program](https://brainbodyfm-workshop.github.io/2025/) · [2026 team repository](https://github.com/KU-MAILAB-Challenges/eeg-emg-foundation-challenge-2026)
