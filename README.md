@@ -35,15 +35,9 @@ The Tri-EEGNeX candidate fuses three differently normalized views of each two-se
 
 ### C2 · Externalizing factor prediction
 
-Use EEG recorded across HBN tasks to estimate one continuous externalizing score per participant. The target comes from the parent-reported Child Behavior Checklist and measures outward-directed behaviors such as impulsivity and rule-breaking. [Official task](https://eeg2025.github.io/#challenge-2-externalizing-factor-prediction-subject-invariant-representation) · [Target definition](https://eeg2025.github.io/data/#psychopathology-dimensions-and-demographics)
+Predict the HBN externalizing factor from EEG. The reference score is a continuous participant-level measure derived from parent responses on the Child Behavior Checklist (CBCL). [Official task](https://eeg2025.github.io/#challenge-2-externalizing-factor-prediction-subject-invariant-representation) · [Target definition](https://eeg2025.github.io/data/#psychopathology-dimensions-and-demographics)
 
-```mermaid
-flowchart LR
-    EEG["HBN-EEG across tasks"] --> Model["EEG regression"]
-    Model --> Score["Predicted externalizing score"]
-    CBCL["Parent-reported CBCL"] --> Target["Externalizing factor target"]
-    Target -. Training label .-> Model
-```
+The official local scorer takes two-second EEG crops from Contrast Change Detection recordings and compares each crop’s prediction with that participant’s reference score. [Starter-kit scorer](https://github.com/eeg2025/startkit/blob/f5c2f3fbccf5889bad904ecf145c12ca9c6c58c9/local_scoring.py#L229)
 
 The final team submission ensembled two models. This repository provides a single-model candidate that uses a NICE-style EEG encoder and gated residual fusion. [Candidate inference](docs/reproduction.md#c2-candidate-inference)
 
