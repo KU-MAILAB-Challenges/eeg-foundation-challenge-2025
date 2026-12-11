@@ -19,6 +19,8 @@ The [training reference](https://github.com/ssurxiv/EEG_Challenge/tree/1444ae030
 
 ## Local scoring
 
+For C2, the starter kit scores predictions on two-second CCD crops against the participant’s externalizing factor. [Starter-kit implementation](https://github.com/eeg2025/startkit/blob/f5c2f3fbccf5889bad904ecf145c12ca9c6c58c9/local_scoring.py#L229)
+
 Use Python 3.11 or newer and a submission ZIP you trust. The scorer executes the ZIP’s Python code and loads its checkpoints.
 
 ```bash
