@@ -23,30 +23,35 @@ The **NeurIPS 2025 Competition Track** event drew **1,183 team and individual en
 
 Scores are from KU_MAILAB’s best overall submission (**412733**). Overall score is 0.3 × C1 + 0.7 × C2. Team rankings use the 160 eligible teams through 9 November 2025 KST. The export selects one C1 entry per account for both task comparisons. [Team scores](results/scores.tsv) · [Ranking procedure](docs/reproduction.md#leaderboard-calculation) · [Official prize results](https://eeg2025.github.io/leaderboard/)
 
-## Tasks and methods
+## Competition tasks
 
-### C1 · Reaction time
+Both tasks used Healthy Brain Network EEG and normalized RMSE (nRMSE).
 
-Predict how quickly a participant responds to a contrast change in a visual stimulus. The organizer’s example shows the stimulus changes, button presses and feedback in a Contrast Change Detection trial sequence.
+| Challenge | EEG input | Prediction target |
+| --- | --- | --- |
+| **C1 · Reaction time** | Contrast Change Detection (CCD) EEG | Reaction time for each trial |
+| **C2 · Externalizing factor** | HBN-EEG recordings | Continuous participant-level externalizing factor derived from the parent-reported Child Behavior Checklist (CBCL) |
 
-<a href="https://eeg2025.github.io/assets/img/image-2.jpg"><img src="https://eeg2025.github.io/assets/img/image-2.jpg" width="760" alt="Official Contrast Change Detection trial timeline showing left and right contrast increases, participant button presses and feedback."></a>
+[C1 task](https://eeg2025.github.io/#challenge-1-cross-task-transfer-learning) · [C2 task](https://eeg2025.github.io/#challenge-2-externalizing-factor-prediction-subject-invariant-representation) · [Evaluation rules](https://eeg2025.github.io/rules/#evaluation-criteria) · [CBCL target definition](https://eeg2025.github.io/data/#psychopathology-dimensions-and-demographics) · [CCD trial timeline](https://eeg2025.github.io/data/#task-specific-procedures)
 
-The Tri-EEGNeX candidate fuses three differently normalized views of each two-second EEG epoch with spectral features for regression. [Official task and figure](https://eeg2025.github.io/data/#task-specific-procedures)
+<details>
+<summary>HBN-EEG dataset and splits</summary>
+
+[![HBN-EEG recording paradigms, available participant measures and competition data splits.](https://eeg2025.github.io/assets/img/workflow.png)](https://eeg2025.github.io/assets/img/workflow.png)
+
+Figure 1 in the [challenge proposal](https://arxiv.org/pdf/2506.19141v3#page=2) shows the available dataset measures and splits.
+
+</details>
+
+## Team methods and code
+
+### C1 · Tri-EEGNeX
+
+The candidate combines three normalized views of each EEG epoch with spectral features to predict reaction time. [Training code](src/c1_tri_spec/) · [Run guide](docs/reproduction.md#c1-training)
 
 ### C2 · Externalizing factor prediction
 
-Predict the HBN externalizing factor from EEG. The reference score is a continuous participant-level measure derived from parent responses on the Child Behavior Checklist (CBCL). [Official task](https://eeg2025.github.io/#challenge-2-externalizing-factor-prediction-subject-invariant-representation) · [Target definition](https://eeg2025.github.io/data/#psychopathology-dimensions-and-demographics)
-
-The official local scorer takes two-second EEG crops from Contrast Change Detection recordings and compares each crop’s prediction with that participant’s reference score. [Starter-kit scorer](https://github.com/eeg2025/startkit/blob/f5c2f3fbccf5889bad904ecf145c12ca9c6c58c9/local_scoring.py#L229)
-
-The final team submission ensembled two models. This repository provides a single-model candidate that uses a NICE-style EEG encoder and gated residual fusion. [Candidate inference](docs/reproduction.md#c2-candidate-inference)
-
-### Source and entry points
-
-| Task | Recovered implementation | Entry point |
-| --- | --- | --- |
-| **C1 · Reaction time** | Tri-EEGNeX candidate training workflow | [Training source](src/c1_tri_spec/)<br>[Configuration](configs/c1_tri_spec_config_snapshot.json)<br>[Run script](scripts/c1_run_all.sh) |
-| **C2 · Externalizing** | Single-model inference candidate | [Candidate source](src/submission_candidate/)<br>[C2 notes and training reference](docs/reproduction.md#c2-candidate-inference) |
+The submitted system combined two models. This repository provides one inference candidate with a NICE-style EEG encoder and gated residual fusion. [Candidate code](src/submission_candidate/submission.py) · [Run guide](docs/reproduction.md#c2-candidate-inference)
 
 ## Run the candidates
 
